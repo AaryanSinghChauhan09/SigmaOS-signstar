@@ -231,7 +231,7 @@ impl Request {
                 (
                     grease,
                     Value::String(
-                        "https://gitlab.archlinux.org/archlinux/signstar/-/merge_requests/43"
+                        "https://gitlab.mirror.sigmaos.org/archlinux/signstar/-/merge_requests/43"
                             .to_string(),
                     ),
                 ),

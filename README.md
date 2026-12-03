@@ -1,6 +1,6 @@
 # SigmaOS-signstar
 
-SigmaOS signstar component (Arch Linux inspired)
+SigmaOS signstar component (SigmaOS inspired)
 
 - **Category:** Unclassified
 - **Engine:** unknown

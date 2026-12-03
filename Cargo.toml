@@ -2,7 +2,7 @@
 name = "sigmaos-signstar"
 version = "0.2.0"
 edition = "2021"
-license = "Apache-2.0"
+license = "GPL-3.0-or-later"
 description = "SigmaOS signstar component — Signstar secure-enclave signing protocol (archlinux/signstar inspired)"
 
 [lib]
