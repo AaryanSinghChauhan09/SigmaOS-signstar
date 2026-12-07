@@ -14,12 +14,12 @@ use std::{
     time::SystemTime,
 };
 
-use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
+use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
 use rand::Rng;
 use semver::Version;
 use serde::{Deserialize, Serialize};
-use serde_json::{Value, from_reader, to_writer};
-use sha2::{Digest, Sha512, digest::common::hazmat::SerializableState};
+use serde_json::{from_reader, to_writer, Value};
+use sha2::{digest::common::hazmat::SerializableState, Digest, Sha512};
 
 use crate::{backend::BackendType, error::RequestError};
 
@@ -32,10 +32,7 @@ pub type Error = RequestError;
 pub enum HashType {
     /// Serialized state of the SHA-512 hasher as understood by `sha2`.
     #[serde(rename = "sha2-0.11-SHA512-state")]
-    #[expect(
-        non_camel_case_types,
-        reason = "Rust suggested casing is unreadable"
-    )]
+    #[expect(non_camel_case_types, reason = "Rust suggested casing is unreadable")]
     Sha2_0_11_Sha512_State,
 }
 
@@ -77,15 +74,15 @@ impl TryFrom<SignatureRequestInput> for Sha512 {
             });
         }
 
-        Ok(Sha512::deserialize(
-            value.content[..]
-                .try_into()
-                .map_err(|source| RequestError::HasherMisalignedSize {
+        Ok(
+            Sha512::deserialize(value.content[..].try_into().map_err(|source| {
+                RequestError::HasherMisalignedSize {
                     size: value.content.len(),
                     source,
-                })?,
+                }
+            })?)
+            .map_err(RequestError::HasherDeserialization)?,
         )
-        .map_err(RequestError::HasherDeserialization)?)
     }
 }
 
@@ -200,13 +197,11 @@ impl Request {
             })?;
             let mut buf = [0u8; 8192];
             loop {
-                let n = file
-                    .read(&mut buf)
-                    .map_err(|source| RequestError::IoPath {
-                        path: input.to_path_buf(),
-                        context: "reading the file contents".to_string(),
-                        source,
-                    })?;
+                let n = file.read(&mut buf).map_err(|source| RequestError::IoPath {
+                    path: input.to_path_buf(),
+                    context: "reading the file contents".to_string(),
+                    source,
+                })?;
                 if n == 0 {
                     break;
                 }

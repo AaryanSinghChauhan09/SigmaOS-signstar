@@ -56,13 +56,14 @@ impl Signer for GpgSigner {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        let mut child = cmd.spawn().map_err(|e| {
-            HostError::Backend(format!("spawning {}: {e}", self.gpg.display()))
-        })?;
+        let mut child = cmd
+            .spawn()
+            .map_err(|e| HostError::Backend(format!("spawning {}: {e}", self.gpg.display())))?;
         {
-            let mut stdin = child.stdin.take().ok_or_else(|| {
-                HostError::Backend("gpg stdin unavailable".into())
-            })?;
+            let mut stdin = child
+                .stdin
+                .take()
+                .ok_or_else(|| HostError::Backend("gpg stdin unavailable".into()))?;
             stdin
                 .write_all(digest)
                 .map_err(|e| HostError::Backend(format!("writing to gpg: {e}")))?;

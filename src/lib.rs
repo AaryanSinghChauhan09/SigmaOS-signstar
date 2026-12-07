@@ -20,20 +20,20 @@ pub mod gpg;
 pub mod request;
 
 pub use backend::{BackendType, Host, LocalFileSigner, Signer};
-pub use gpg::GpgSigner;
 pub use config::{
-    CONFIG_DIRS_BY_PRECEDENCE, CONFIG_FILE, ConfigError, ConfigResolver, DEFAULT_CONFIG_DIR,
-    ETC_OVERRIDE_CONFIG_DIR, RUN_OVERRIDE_CONFIG_DIR, USR_LOCAL_OVERRIDE_CONFIG_DIR,
     create_default_config_dir, create_etc_override_config_dir, create_run_override_config_dir,
     create_usr_local_override_config_dir, get_config_file, get_config_file_or_default,
     get_config_file_paths, get_default_config_dir_path, get_default_config_file_path,
-    get_etc_override_config_file_path, get_etc_override_dir_path, get_run_override_config_file_path,
-    get_run_override_dir_path, get_usr_local_override_config_file_path,
-    get_usr_local_override_dir_path,
+    get_etc_override_config_file_path, get_etc_override_dir_path,
+    get_run_override_config_file_path, get_run_override_dir_path,
+    get_usr_local_override_config_file_path, get_usr_local_override_dir_path, ConfigError,
+    ConfigResolver, CONFIG_DIRS_BY_PRECEDENCE, CONFIG_FILE, DEFAULT_CONFIG_DIR,
+    ETC_OVERRIDE_CONFIG_DIR, RUN_OVERRIDE_CONFIG_DIR, USR_LOCAL_OVERRIDE_CONFIG_DIR,
 };
 pub use error::{HostError, RequestError};
+pub use gpg::GpgSigner;
 pub use request::{
-    Certificate, CertificateData, CertificateType, Certificates, HashType, Request,
-    Required, Response, SUPPORTED_REQUEST_VERSIONS, SignatureRequestInput,
-    SignatureRequestOutput, SignatureType,
+    Certificate, CertificateData, CertificateType, Certificates, HashType, Request, Required,
+    Response, SignatureRequestInput, SignatureRequestOutput, SignatureType,
+    SUPPORTED_REQUEST_VERSIONS,
 };

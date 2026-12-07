@@ -73,10 +73,12 @@ impl LocalFileSigner {
     }
 
     fn key(&self) -> Result<Vec<u8>, HostError> {
-        std::fs::read(&self.key_path).map_err(|source| HostError::Backend(format!(
-            "reading signer key {}: {source}",
-            self.key_path.display()
-        )))
+        std::fs::read(&self.key_path).map_err(|source| {
+            HostError::Backend(format!(
+                "reading signer key {}: {source}",
+                self.key_path.display()
+            ))
+        })
     }
 }
 
@@ -136,7 +138,9 @@ impl<S: Signer> Host<S> {
         let digest = finalize_digest(&hasher);
 
         let signature = self.signer.sign(&digest, request)?;
-        Ok(Response::v1(base64::engine::general_purpose::STANDARD.encode(&signature)))
+        Ok(Response::v1(
+            base64::engine::general_purpose::STANDARD.encode(&signature),
+        ))
     }
 
     /// Finalize the request hasher state into the raw payload digest.

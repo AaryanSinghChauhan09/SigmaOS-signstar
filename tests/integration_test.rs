@@ -5,8 +5,8 @@ use std::io::Write;
 use semver::Version;
 use sha2::{Digest, Sha512};
 use signstar::{
-    BackendType, CertificateType, HashType, Host, LocalFileSigner, Request, RequestError,
-    Response, SignatureType, config::ConfigResolver,
+    config::ConfigResolver, BackendType, CertificateType, HashType, Host, LocalFileSigner, Request,
+    RequestError, Response, SignatureType,
 };
 
 /// Arrange: write `contents` to a temp file and build a signing request.
@@ -156,9 +156,10 @@ fn test_unknown_optional_parameters_are_ignored() {
     std::fs::write(&key_path, b"k").unwrap();
     let host = Host::new(LocalFileSigner::new(&key_path));
     let (_d, mut request) = request_for(b"grease test");
-    request
-        .optional
-        .insert("future-extension".into(), serde_json::json!({"nested": [1, 2, 3]}));
+    request.optional.insert(
+        "future-extension".into(),
+        serde_json::json!({"nested": [1, 2, 3]}),
+    );
 
     // Act & Assert
     assert!(host.handle_request(&request).is_ok());
@@ -182,12 +183,24 @@ fn base64_encode(data: &[u8]) -> String {
     const TBL: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::new();
     for chunk in data.chunks(3) {
-        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+        let b = [
+            chunk[0],
+            *chunk.get(1).unwrap_or(&0),
+            *chunk.get(2).unwrap_or(&0),
+        ];
         let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | b[2] as u32;
         out.push(TBL[(n >> 18) as usize & 63] as char);
         out.push(TBL[(n >> 12) as usize & 63] as char);
-        out.push(if chunk.len() > 1 { TBL[(n >> 6) as usize & 63] as char } else { '=' });
-        out.push(if chunk.len() > 2 { TBL[n as usize & 63] as char } else { '=' });
+        out.push(if chunk.len() > 1 {
+            TBL[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            TBL[n as usize & 63] as char
+        } else {
+            '='
+        });
     }
     out
 }
