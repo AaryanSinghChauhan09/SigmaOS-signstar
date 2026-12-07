@@ -74,15 +74,13 @@ impl TryFrom<SignatureRequestInput> for Sha512 {
             });
         }
 
-        Ok(
-            Sha512::deserialize(value.content[..].try_into().map_err(|source| {
-                RequestError::HasherMisalignedSize {
-                    size: value.content.len(),
-                    source,
-                }
-            })?)
-            .map_err(RequestError::HasherDeserialization)?,
-        )
+        Sha512::deserialize(value.content[..].try_into().map_err(|source| {
+            RequestError::HasherMisalignedSize {
+                size: value.content.len(),
+                source,
+            }
+        })?)
+        .map_err(RequestError::HasherDeserialization)
     }
 }
 

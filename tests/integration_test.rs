@@ -1,7 +1,5 @@
 //! Integration tests for the Signstar signing protocol implementation.
 
-use std::io::Write;
-
 use semver::Version;
 use sha2::{Digest, Sha512};
 use signstar::{
