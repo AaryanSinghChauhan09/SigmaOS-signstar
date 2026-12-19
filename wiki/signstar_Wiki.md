@@ -1,47 +1,32 @@
 # SigmaOS-signstar Component Wiki
 
-## Overview
-SigmaOS-signstar provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-signstar Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-signstar Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-signstar Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-signstar APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-signstar extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-signstar follows a SigmaOS-signstar pattern:
-- **SigmaOS-signstar Core**: Provides SigmaOS-signstar support, SigmaOS-signstar management, and SigmaOS-signstar tracking
-- **Management**: Supports SigmaOS-signstar management, SigmaOS-signstar configuration, and SigmaOS-signstar lifecycle
-- **Tracking**: Supports SigmaOS-signstar status, SigmaOS-signstar tracking, and SigmaOS-signstar lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-signstar configurations or unsupported SigmaOS-signstar types
+- **Provides:** signstar-protocol, signstar-host, signstar-config
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-signstar by given configuration
-- Register a SigmaOS-signstar by given name
-- Get SigmaOS-signstar status and SigmaOS-signstar availability
-- Track SigmaOS-signstar management and SigmaOS-signstar tracking
-- Error types for SigmaOS-signstar failure scenarios or unsupported SigmaOS-signstar types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-signstar configuration
-2. **Act**: Execute the code under test (SigmaOS-signstar init, SigmaOS-signstar management)
-3. **Assert**: Verify the expected SigmaOS-signstar results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-signstar initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-signstar failure scenarios
-- Unit tests provided for SigmaOS-signstar management and configuration
-- Integration tests for full SigmaOS-signstar system with actual SigmaOS-signstar integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-signstar types
-- Expand SigmaOS-signstar capabilities (SigmaOS-signstar features, SigmaOS-signstar configurations, SigmaOS-signstar tracking)
-- Add lifecycle features (SigmaOS-signstar tracking, SigmaOS-signstar lifecycle, SigmaOS-signstar propagation)
-- Create integration tests with actual SigmaOS-signstar systems and SigmaOS-signstar integration
-- Implement SigmaOS-signstar persistence and SigmaOS-signstar state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-signstar-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
