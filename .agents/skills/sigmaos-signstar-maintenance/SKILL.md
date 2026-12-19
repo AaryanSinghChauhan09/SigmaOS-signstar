@@ -1,6 +1,6 @@
 ---
 name: sigmaos-signstar-maintenance
-description: Maintain SigmaOS-signstar (system): SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)
+description: "Maintain SigmaOS-signstar (system): SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)"
 ---
 
 # SigmaOS-signstar Maintenance & Parity Skill
