@@ -3,7 +3,7 @@ name = "SigmaOS-signstar"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)"
+description = "GPG-backed signing backend"
 upstream = ["https://github.com/archlinux/signstar"]
 
 [contract]
