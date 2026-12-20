@@ -1,6 +1,6 @@
 # SigmaOS-signstar
 
-SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)
+GPG-backed signing backend.
 
 ## Overview
 
