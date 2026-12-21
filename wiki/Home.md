@@ -4,7 +4,7 @@ GPG-backed signing backend.
 
 ## Overview
 
-`SigmaOS-signstar` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-signstar` — GPG-backed signing backend. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
