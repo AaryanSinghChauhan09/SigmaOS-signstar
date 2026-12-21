@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-signstar` code, tests, manifests, or 
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "signstar-protocol", "signstar-host", "signstar-config" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test: 18 integration tests pass (protocol roundtrip, host signing, config precedence, certificate framing)
+- **Next Milestone:** NetHSM/YubiHSM2 backend integration via nethsm SDK
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ 4256112; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
