@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS signstar component — Signstar secure-enclave signing protocol, host and config handling (archlinux/signstar inspired)
+- **Description:** GPG-backed signing backend
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-signstar` · Version `0.1.0` · Kind `unknown` · Category `Unclassified`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
