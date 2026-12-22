@@ -4,7 +4,7 @@ SigmaOS signstar component — Signstar secure-enclave signing protocol, host an
 
 ## Component contract
 
-- **Provides:** signstar-protocol, signstar-host, signstar-config
+- **Provides:** `signstar-protocol`, `signstar-host`, `signstar-config`
 - **Maturity:** Implemented
 - **Language:** rust
 
