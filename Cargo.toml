@@ -3,7 +3,7 @@ name = "sigmaos-signstar"
 version = "0.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS signstar component — Signstar secure-enclave signing protocol (archlinux/signstar inspired)"
+description = "GPG-backed signing backend"
 
 [lib]
 name = "signstar"
